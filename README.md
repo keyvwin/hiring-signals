@@ -1,0 +1,109 @@
+# Hiring Signals for Cursor, Claude Code and Grok Bot
+
+<img src="assets/logo.png" width="64" height="64" alt="Hiring Signals logo">
+
+Hiring signals as agent tools. Ask who is hiring for a role in a country right now and get
+the companies hiring, each with its open job postings and hiring pace; search job postings
+by title and by the technologies mentioned in job postings; get the decision makers at each
+hiring company; and run a weekly hiring watch that turns new postings into sales triggers.
+Under the hood it is a job postings API and job search over 50M+ postings from the last 180
+days, run through your Apify account: free previews, then you pay per row.
+
+| Tool | What it answers |
+|---|---|
+| `b2bsearch--hiring-companies-finder` | Who is hiring for this role in this country? Employers, most matching postings first, with the company card, open postings, postings in the last 7, 30 and 90 days, and optionally their decision makers |
+| `b2bsearch--linkedin-job-search-api` | Which postings match? Boolean title search, technologies and tools in the description, exclusions, exact employers and employer size, salary, applicants, seniority, expired postings; free count and breakdown |
+| `b2bsearch--linkedin-jobs-scraper` | The same job rows by title, location and company, for less, when no description search is needed |
+| `b2bsearch--domain-to-decision-makers` | Who decides at these hiring companies? Founders, C-level, VPs and directors by website domain, with the email on record |
+| `call-actor`, `fetch-actor-details` | Other [b2bsearch Actors](https://apify.com/b2bsearch) by id, such as `b2bsearch/new-hires-finder`; the input schema when a field is unclear |
+
+Four skills teach the agent the method: preview first, cap the spend, leave agencies out,
+report only what is new. See [skills/](skills/). The tools are for B2B research and sales:
+hiring as a signal about the employer, not job hunting or candidate sourcing.
+
+## Install
+
+### Cursor
+
+Import this repository as a plugin (**Dashboard → Plugins & MCPs → Add Marketplace →
+Import from Repo**), or copy the folder to `~/.cursor/plugins/local/hiring-signals` and
+reload the window. Connect the `hiring-signals` MCP server when Cursor asks; the browser
+opens the Apify sign-in.
+
+### Claude Code
+
+```bash
+claude plugin marketplace add b2bsearch/hiring-signals
+claude plugin install hiring-signals@hiring-signals
+```
+
+Run `/mcp` to sign in to the `hiring-signals` server.
+
+### Grok Bot
+
+Connect the official Apify plugin (**Settings → Plugins → Apify → Add**, approve the Apify
+sign-in), then ask for these Actors by id, for example "use
+`b2bsearch/hiring-companies-finder` with previewOnly true". To give the bot the method,
+paste [`skills/hiring-playbook/SKILL.md`](skills/hiring-playbook/SKILL.md) into its
+instructions.
+
+### Any other MCP client
+
+The server is Apify's hosted MCP with these tools pre-selected:
+
+```
+https://mcp.apify.com/?tools=call-actor,fetch-actor-details,b2bsearch/linkedin-job-search-api,b2bsearch/hiring-companies-finder,b2bsearch/linkedin-jobs-scraper,b2bsearch/domain-to-decision-makers&client=hiring-signals
+```
+
+Streamable HTTP, OAuth 2.1 with dynamic client registration; an `Authorization: Bearer
+<apify token>` header works where OAuth is not available.
+
+## Try it
+
+- "How many companies in Germany posted a data engineer job this month?" (free preview)
+- "Which US companies are hiring SDRs this month? Top 25 with their hiring pace."
+- "Find UK backend engineer postings from the last 30 days that mention Kubernetes, no
+  agencies."
+- "Which employers in the Netherlands ask for HubSpot in sales job postings, and who runs
+  sales there?"
+- "Give me the VP of Sales or CRO, with email, at the top 20 companies hiring account
+  executives in Canada."
+- "Product manager postings in France with a salary over 70,000 EUR and under 25
+  applicants."
+- "Which roles did stripe.com and shopify.com close since 1 October?"
+- "Set up a weekly hiring watch: new US companies hiring RevOps roles, skip the ones we
+  saw last week, two decision makers each."
+
+## Pricing and the Free plan
+
+Prices per row delivered on the Free Apify plan; the tool description's price applies if
+it differs:
+
+| Tool | Price |
+|---|---|
+| `b2bsearch--hiring-companies-finder` | $2.40 per 1,000 employers, card and hiring signal included |
+| `b2bsearch--linkedin-job-search-api` | per job: check the tool description for the current price (it is scheduled to change on 12 November 2026) |
+| `b2bsearch--linkedin-jobs-scraper` | $0.80 per 1,000 jobs |
+| `b2bsearch--domain-to-decision-makers` | $3.20 per 1,000 people, email included |
+| Decision makers added by the job and employer tools | $3.20 per 1,000 people |
+
+Nothing is charged per search. Previews, searches that match nothing and refused inputs
+are free rows, and the employer's hiring pace on a job row is free. Each run also carries
+an Apify start fee of $0.0002.
+
+On the Free Apify plan each Actor gives an account 500 rows a month (found rows and misses
+alike) and up to 100 rows per run; counts and previews stay free; any paid Apify plan lifts
+the limits.
+
+Apify terms and privacy apply to the account you connect:
+[General terms](https://docs.apify.com/legal/general-terms-and-conditions) ·
+[Privacy policy](https://docs.apify.com/legal/privacy-policy).
+
+## Disclosure
+
+Maintained by the author of the b2bsearch Actors on Apify; no referral parameters.
+
+## License
+
+MIT. Issues and requests: the GitHub issue tracker of this repository. Actors and
+pricing: [apify.com/b2bsearch](https://apify.com/b2bsearch).

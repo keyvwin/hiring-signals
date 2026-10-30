@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "hiring-signals": {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=call-actor,fetch-actor-details,b2bsearch/linkedin-job-search-api,b2bsearch/hiring-companies-finder,b2bsearch/linkedin-jobs-scraper,b2bsearch/domain-to-decision-makers&client=hiring-signals"
+    }
+  }
+}

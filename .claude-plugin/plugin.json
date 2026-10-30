@@ -1,0 +1,22 @@
+{
+  "name": "hiring-signals",
+  "version": "1.0.0",
+  "description": "Hiring signals for Cursor, Claude Code and Grok Bot: who is hiring for a role in any country, companies hiring with open postings and pace, a job postings API that searches technologies mentioned in job postings, decision makers at hiring companies, and weekly sales triggers.",
+  "author": {
+    "name": "b2bsearch",
+    "url": "https://apify.com/b2bsearch"
+  },
+  "homepage": "https://apify.com/b2bsearch",
+  "repository": "https://github.com/b2bsearch/hiring-signals",
+  "license": "MIT",
+  "keywords": [
+    "hiring-signals",
+    "jobs",
+    "job-postings",
+    "hiring",
+    "sales-triggers",
+    "decision-makers",
+    "mcp",
+    "apify"
+  ]
+}
