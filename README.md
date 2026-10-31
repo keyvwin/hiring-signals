@@ -17,9 +17,30 @@ days, run through your Apify account: free previews, then you pay per row.
 | `b2bsearch--domain-to-decision-makers` | Who decides at these hiring companies? Founders, C-level, VPs and directors by website domain, with the email on record |
 | `call-actor`, `fetch-actor-details` | Other [b2bsearch Actors](https://apify.com/b2bsearch) by id, such as `b2bsearch/new-hires-finder`; the input schema when a field is unclear |
 
-Four skills teach the agent the method: preview first, cap the spend, leave agencies out,
+Five skills teach the agent the method: preview first, cap the spend, leave agencies out,
 report only what is new. See [skills/](skills/). The tools are for B2B research and sales:
 hiring as a signal about the employer, not job hunting or candidate sourcing.
+
+<!-- recipes:start -->
+## Commands and ready-made tasks
+
+Type `/` in Cursor or Claude Code (Claude Code shows them with the plugin prefix, such as
+`/hiring-signals:hiring-now`). Each command runs the free count or preview first, says the
+most the run can cost, waits for your yes and then runs with a spend cap.
+
+| Command | What it does |
+|---|---|
+| `/hiring-now` | Find the companies hiring for a role right now, in a country or city, or the employers whose job postings mention a technology. |
+| `/hiring-to-calls` | Chain from a hiring signal to a call list. |
+| `/decision-makers` | Find the decision makers at a list of companies by website domain, ranked per company (founder and CEO first, or the leaders of one function such as marketing, engineering or sales), with an email that reaches them today where one is on record. |
+
+The `ready-made-tasks` skill holds 2 tested inputs, each a public Apify task page:
+
+- [20. Companies hiring account executives right now](https://apify.com/b2bsearch/hiring-companies-finder/examples/companies-hiring-account-executives-us)
+- [24. Who hires for a technology in a city](https://apify.com/b2bsearch/linkedin-job-search-api/examples/kubernetes-jobs-berlin-hiring-companies)
+
+Generated from [recipes/tasks.json](https://github.com/b2bsearch/b2bsearch-plugin/blob/main/recipes/tasks.json).
+<!-- recipes:end -->
 
 ## Install
 
