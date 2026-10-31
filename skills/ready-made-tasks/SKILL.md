@@ -93,4 +93,4 @@ Watch out: Write the city with its country ("Berlin, Germany"); a bare "Berlin" 
 
 Next: Decision makers at those employers: the [the ceo and founders of a list of companies](https://apify.com/b2bsearch/domain-to-decision-makers/examples/ceo-and-founders-by-company-domain) task with their domains.
 
-Source: [recipes/tasks.json](https://github.com/b2bsearch/b2bsearch-plugin/blob/main/recipes/tasks.json).
+Source: [recipes/tasks.json](https://github.com/keyvwin/b2bsearch-plugin/blob/main/recipes/tasks.json).

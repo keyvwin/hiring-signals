@@ -15,7 +15,6 @@ days, run through your Apify account: free previews, then you pay per row.
 | `b2bsearch--linkedin-job-search-api` | Which postings match? Boolean title search, technologies and tools in the description, exclusions, exact employers and employer size, salary, applicants, seniority, expired postings; free count and breakdown |
 | `b2bsearch--linkedin-jobs-scraper` | The same job rows by title, location and company, for less, when no description search is needed |
 | `b2bsearch--domain-to-decision-makers` | Who decides at these hiring companies? Founders, C-level, VPs and directors by website domain, with the email on record |
-| `call-actor`, `fetch-actor-details` | Other [b2bsearch Actors](https://apify.com/b2bsearch) by id, such as `b2bsearch/new-hires-finder`; the input schema when a field is unclear |
 
 Five skills teach the agent the method: preview first, cap the spend, leave agencies out,
 report only what is new. See [skills/](skills/). The tools are for B2B research and sales:
@@ -36,10 +35,8 @@ most the run can cost, waits for your yes and then runs with a spend cap.
 
 The `ready-made-tasks` skill holds 2 tested inputs, each a public Apify task page:
 
-- [20. Companies hiring account executives right now](https://apify.com/b2bsearch/hiring-companies-finder/examples/companies-hiring-account-executives-us)
-- [24. Who hires for a technology in a city](https://apify.com/b2bsearch/linkedin-job-search-api/examples/kubernetes-jobs-berlin-hiring-companies)
 
-Generated from [recipes/tasks.json](https://github.com/b2bsearch/b2bsearch-plugin/blob/main/recipes/tasks.json).
+Generated from [recipes/tasks.json](https://github.com/keyvwin/b2bsearch-plugin/blob/main/recipes/tasks.json).
 <!-- recipes:end -->
 
 ## Install
@@ -54,7 +51,7 @@ opens the Apify sign-in.
 ### Claude Code
 
 ```bash
-claude plugin marketplace add b2bsearch/hiring-signals
+claude plugin marketplace add keyvwin/hiring-signals
 claude plugin install hiring-signals@hiring-signals
 ```
 
@@ -128,14 +125,13 @@ Maintained by the author of the b2bsearch Actors on Apify; no referral parameter
 
 Same data and the same Apify account, split by job:
 
-- [Full ICP Search](https://github.com/b2bsearch/full-icp-search): size an ideal customer profile for free, then people, leads, decision makers, companies and job postings
-- [Contact Finder](https://github.com/b2bsearch/contact-finder): emails and phone numbers for people you already have, reverse email lookup, bulk enrichment
-- [B2B Leads Finder](https://github.com/b2bsearch/b2b-leads-finder): lead lists with emails and phones, saved-search import, weekly top-ups
-- [Account Signals](https://github.com/b2bsearch/account-signals): new hires and job changes at target accounts, champion tracking, lookalike companies
+- [Full ICP Search](https://github.com/keyvwin/full-icp-search): size an ideal customer profile for free, then people, leads, decision makers, companies and job postings
+- [Contact Finder](https://github.com/keyvwin/contact-finder): emails and phone numbers for people you already have, reverse email lookup, bulk enrichment
+- [B2B Leads Finder](https://github.com/keyvwin/b2b-leads-finder): lead lists with emails and phones, saved-search import, weekly top-ups
+- [Account Signals](https://github.com/keyvwin/account-signals): new hires and job changes at target accounts, champion tracking, lookalike companies
 
-All of them install from one Claude Code marketplace: `claude plugin marketplace add b2bsearch/b2bsearch-plugin`.
+All of them install from one Claude Code marketplace: `claude plugin marketplace add keyvwin/b2bsearch-plugin`.
 
 ## License
 
 MIT. Issues and requests: the GitHub issue tracker of this repository. Actors and
-pricing: [apify.com/b2bsearch](https://apify.com/b2bsearch).
