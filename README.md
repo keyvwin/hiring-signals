@@ -94,24 +94,24 @@ Streamable HTTP, OAuth 2.1 with dynamic client registration; an `Authorization: 
 
 ## Pricing and the Free plan
 
-Prices per row delivered on the Free Apify plan; the tool description's price applies if
-it differs:
+Prices per row delivered; the tool description's price applies if it differs. Plans read
+Free and Starter / Scale / Business and up:
 
-| Tool | Price |
+| Tool | Price per 1,000 |
 |---|---|
-| `b2bsearch--hiring-companies-finder` | $2.40 per 1,000 employers, card and hiring signal included |
-| `b2bsearch--linkedin-job-search-api` | per job: check the tool description for the current price (it is scheduled to change on 12 November 2026) |
-| `b2bsearch--linkedin-jobs-scraper` | $0.80 per 1,000 jobs |
-| `b2bsearch--domain-to-decision-makers` | $3.20 per 1,000 people, email included |
-| Decision makers added by the job and employer tools | $3.20 per 1,000 people |
+| `b2bsearch--hiring-companies-finder` | employers: $2.40 / $2.10 / $1.80, card and hiring signal included |
+| `b2bsearch--linkedin-job-search-api` | jobs: $1.60 / $1.40 / $1.20 |
+| `b2bsearch--linkedin-jobs-scraper` | jobs: $0.80 / $0.70 / $0.60 |
+| `b2bsearch--domain-to-decision-makers` | $3.20 per person found on every plan, plus $4.80 per person delivered with an email ($4.30 on Scale, $3.80 on Business and up); `includeEmails: false` returns rows without emails and without that charge |
+| Decision makers and recruiters added by the job and employer tools | $3.20 per person found, every plan |
 
 Nothing is charged per search. Previews, searches that match nothing and refused inputs
-are free rows, and the employer's hiring pace on a job row is free. Each run also carries
-an Apify start fee of $0.0002.
+are free rows, and the employer's hiring pace and the employer card columns on a job row
+are free. Each run also carries an Apify start fee of $0.0002.
 
 On the Free Apify plan each Actor gives an account 500 rows a month (found rows and misses
-alike) and up to 100 rows per run; counts and previews stay free; any paid Apify plan lifts
-the limits.
+alike) and up to 100 rows per run; counts and previews stay free and outside that
+allowance; any paid Apify plan lifts the limits.
 
 Apify terms and privacy apply to the account you connect:
 [General terms](https://docs.apify.com/legal/general-terms-and-conditions) ·

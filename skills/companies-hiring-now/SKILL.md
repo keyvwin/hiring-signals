@@ -16,9 +16,9 @@ job-postings-search instead.
 2. Run for rows with `maxCompanies` set to what the user needs (default 25; 0 means up to
    2,000). Rows come most matching postings first. `maxCompanies` is the spend cap.
 
-Price: $2.40 per 1,000 employers on the Free plan, card and hiring signal included;
-decision makers $3.20 per 1,000 people. The tool description's price applies if it
-differs. A search that matches nothing and an employer with nobody at the chosen roles are
+Price per 1,000 employers: $2.40 on the Free and Starter plans, $2.10 on Scale, $1.80 on
+Business and up, card and hiring signal included; decision makers and recruiters $3.20
+per 1,000 people found on every plan. The tool description's price applies if it differs. A search that matches nothing and an employer with nobody at the chosen roles are
 free rows.
 
 Inputs:
@@ -41,6 +41,13 @@ Inputs:
   `decisionMakersPerCompany`: default 3, maximum 25. `decisionMakerTitleKeywords`: keep
   only titles with these words (`sales`, `revenue`, `engineering`), 3 to 64 characters
   each, up to 10.
+- `decisionMakersByFunction: true` keeps the leaders of the department the search is for
+  instead, read from your `jobTitles` once per run (sales titles bring the CRO and VP of
+  sales, engineering titles the CTO and engineering heads). Rows say the department in
+  `matchedFunction`.
+- `recruiters: true` adds the recruiters and talent partners on the employer's own staff
+  as separate rows (`_type: recruiter`), `recruitersPerCompany` default 3, maximum 25.
+  An employer with none comes back as a free `no_recruiters` row.
 
 This tool has no employer-size filter. For a size band, either drop rows on
 `companyEmployeeCount` afterwards (you pay for the rows you drop), or search postings with
@@ -52,7 +59,9 @@ rows by `companyDomain`.
 
 - Card: `companyName`, `companyDomain`, `companyIndustry`, `companyEmployeeCount`,
   `companyCountryCode`, `companyUrl`, `companyId`, and `company` with HQ, founding year
-  and funding.
+  and funding. Free flat columns beside it: `companyWebsite`, `companyFounded`,
+  `companyCity`, `companyRegion`, `companyDescription`, `fundingStage`, `lastFundingDate`,
+  `lastFundingAmountUsd`.
 - What the search matched: `matchingJobs`, `openMatching` (still open), `firstPostedAt`,
   `lastPostedAt`, `titles` (up to five), `countries`.
 - The hiring signal across all the employer's titles: `openJobs`, `jobs7d`, `jobs30d`,
@@ -65,7 +74,7 @@ third of `jobs90d` means hiring is speeding up; well below means it is slowing d
 
 ## Decision makers
 
-Decision-maker rows (`_type: decision_maker`) follow their employer: `fullName`,
+Decision-maker and recruiter rows (`_type: decision_maker` or `recruiter`) follow their employer: `fullName`,
 `jobTitle`, `seniority`, `headline`, the profile URL, `location`, `countryCode`,
 `positionStartYear`, `hasWorkEmail`, `hasPersonalEmail`, `recordUpdatedAt`, `_rank`, and
 the employer's `companyName` / `companyId`. They are ranked founder plus CEO first, then the
@@ -79,6 +88,24 @@ paid for twice.
 
 ## Emails for the people: `b2bsearch--domain-to-decision-makers`
 
+Two ways to run it. Look at the tool's own schema first: when it takes `method`, `path`
+and `body`, it is a request tool and the split below applies. When it takes `domains`
+and the other inputs directly (with `waitSecs`), it starts a run like `call-actor` does:
+the run limits apply and rows are read with `get-dataset-items`.
+
+- **The request tool** sends one HTTP request: `method: "POST"`, `path: "/"`, `body` = the
+  input below. The people come back in the same response as `{ items, summary }`, with no
+  run and no dataset. Up to **10 domains per request and 25 people per domain**, 250
+  people at most. More than 10 domains is refused with an error and nothing is charged;
+  a `maxPerCompany` above 25 is lowered to 25 without an error.
+- **`call-actor`** with `actor: "b2bsearch/domain-to-decision-makers"`, the same input
+  and `callOptions.maxTotalChargeUsd` starts a run: up to 500 domains and 100 people per
+  company, rows in a dataset (`get-dataset-items`).
+
+Use the request tool for a handful of employers. Use `call-actor` for a list of more than
+10 domains, for more than 25 people per company, or when the user wants the dataset in
+the Apify Console.
+
 Input: `domains` (the employers' `companyDomain` values, up to 500 per run; URLs are
 reduced to the domain), `roles` (`cxo`, `founder`, `vp`, `director`; default all four),
 `maxPerCompany` (default 10, maximum 100; the spend cap per company, 2 or 3 is usually
@@ -89,7 +116,16 @@ with `emailType` when an address reaches the person today: `work` on the company
 domain, otherwise `personal`, never an address at a past employer. Rows are ranked like
 the ones above.
 
-Price: $3.20 per 1,000 people found on the Free plan, email included. The tool
+Every row also carries, free, the company card read by domain (`companyIndustry`,
+`companyWebsite`, `companyFounded`, `companyCity`, `companyRegion`, `companyCountry`,
+`companyDescription`, `fundingStage`, `lastFundingDate`, `lastFundingAmountUsd`) and the
+person's `connectionsCount`, `totalExperienceYears`, `currentTenureYears`, `experience`,
+`education`, `skills` and `about`.
+
+Price: $3.20 per 1,000 people found on every plan, plus $4.80 per 1,000 people delivered
+with an email ($4.30 on Scale, $3.80 on Business and up). A person without an email
+costs only the $3.20. `includeEmails: false` returns rows without emails and without the
+second charge; `hasWorkEmail` and `hasPersonalEmail` still say what is on record. The tool
 description's price applies if it differs. Unresolved domains and companies with nobody
 at the chosen roles are free rows; a `no_decision_makers` row may suggest the company's
 other domain.

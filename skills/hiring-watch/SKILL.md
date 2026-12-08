@@ -49,7 +49,9 @@ shows only what is new and nobody is paid for twice.
      touch;
    - unchanged: seen before, nothing new. Leave out of the report.
 3. People for the new employers only: `b2bsearch--domain-to-decision-makers` with their
-   domains, the spec's `roles` and `titleKeywords`, `maxPerCompany` 2 or 3. Each row
+   domains, the spec's `roles` and `titleKeywords`, `maxPerCompany` 2 or 3. A request tool
+   takes up to 10 domains; a longer list goes through `call-actor` (see hiring-playbook,
+   "Request or run"). Each row
    carries `email` and `emailType` when an address reaches the person today.
    `decisionMakers: true` on step 1 also works when emails are not needed, but it bills
    the same people again every week their employer shows up.
@@ -69,9 +71,11 @@ shows only what is new and nobody is paid for twice.
 - Roles that closed, if step 4 ran.
 - Counts, what came back free and why, the price charged, the data date, the dataset ids.
 
-Rough cost on the Free plan: 100 employers at $2.40 per 1,000 plus 50 new employers times
-3 people at $3.20 per 1,000 is about $0.72 a week. The tool descriptions' prices apply if
-they differ; check the job search tool's description for its current price per job.
+Rough cost on the Free plan: 100 employers at $2.40 per 1,000 is $0.24; 50 new employers
+times 3 people is 150 people at $3.20 per 1,000, $0.48. That is about $0.72 a week without
+emails. With an email on every person it adds 150 at $4.80 per 1,000, $0.72, so at most
+$1.44 a week; people without an email add nothing, and `includeEmails: false` drops that
+part. The tool descriptions' prices apply if they differ.
 
 ## Running it without a chat
 

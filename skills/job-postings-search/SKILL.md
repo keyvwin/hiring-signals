@@ -7,14 +7,14 @@ description: Search job postings with `b2bsearch--linkedin-job-search-api`. Bool
 
 ## Which job tool
 
-| Need | Tool | Price on the Free plan |
+| Need | Tool | Price per 1,000 jobs (Free and Starter / Scale / Business and up) |
 |---|---|---|
-| Description search, exclusions, exact employers, employer size, salary floor, applicants, experience, expired postings | `b2bsearch--linkedin-job-search-api` | check the tool description for the current price (it is scheduled to change on 12 November 2026) |
-| Title, location and company only | `b2bsearch--linkedin-jobs-scraper` | $0.80 per 1,000 jobs |
+| Description search, exclusions, exact employers, employer size, salary floor, applicants, experience, expired postings | `b2bsearch--linkedin-job-search-api` | $1.60 / $1.40 / $1.20 |
+| Title, location and company only | `b2bsearch--linkedin-jobs-scraper` | $0.80 / $0.70 / $0.60 |
 
-On both: the employer's hiring pace is free, decision makers cost $3.20 per 1,000 people,
-the recruiter's full profile $3.20 per 1,000 jobs that carry one. The tool description's
-price applies if it differs. Searches that match nothing, refused inputs and postings
+On both: the employer's hiring pace is free, decision makers cost $3.20 per 1,000 people
+found on every plan, the recruiter's full profile $3.20 per 1,000 jobs that carry one. The
+tool description's price applies if it differs. Searches that match nothing, refused inputs and postings
 skipped by the size bound are free.
 
 ## Size it first
@@ -121,7 +121,24 @@ fewer than 25), `excludeAgencies` (off by default), `previewOnly`, `compact`,
   directors as `_type: decision_maker` rows (each employer once per run), with
   `forJobId` and `forJobTitle`. `decisionMakerRoles`, `decisionMakersPerCompany`
   (default 3, maximum 25) and `decisionMakerTitleKeywords` as in companies-hiring-now. For
-  emails, pass the `companyDomain` values to `b2bsearch--domain-to-decision-makers`.
+  emails, pass the `companyDomain` values to `b2bsearch--domain-to-decision-makers`
+  (up to 10 domains in one request; longer lists through `call-actor`, see
+  companies-hiring-now).
+- `decisionMakersByFunction: true` (on `b2bsearch--linkedin-job-search-api`) keeps the
+  leaders of the job's own department instead, read from the posting's title: a sales
+  posting brings the CRO and the VP of sales, an engineering posting the CTO and the
+  engineering heads. Each row says the department in `matchedFunction`. Your own
+  `decisionMakerTitleKeywords` win. Prefer it when the user will write to them about that
+  role.
+- `recruiters: true` (on `b2bsearch--linkedin-job-search-api`) adds the recruiters and
+  talent partners on the employer's own staff as separate rows (`_type: recruiter`),
+  `recruitersPerCompany` default 3, maximum 25, each employer once per run. The posting
+  itself names a recruiter on about one row in nine; this finds them at the others.
+  Both bill like decision makers, $3.20 per 1,000 people found.
+- Each job row of `b2bsearch--linkedin-job-search-api` also carries the employer card,
+  free: `companyWebsite`, `companyFounded`, `companyCity`, `companyRegion`,
+  `companyDescription`, `fundingStage`, `lastFundingDate`, `lastFundingAmountUsd`.
+  "Hiring and recently funded" is a filter on the rows, not a second lookup.
 - `compact: true` cuts the description to 300 characters; `descriptionType: "none"`
   drops it. Same price.
 - Each posting is one row with its own `jobId`, charged once per run even when it
