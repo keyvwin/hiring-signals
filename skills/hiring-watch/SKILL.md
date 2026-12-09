@@ -89,3 +89,11 @@ reads the latest dataset and does steps 2 to 5 when asked to "run the hiring wat
   need.
 - Never contact people because they applied to or were hired into a role; the watch is
   about employers. B2B only.
+
+<!-- actor-links:start -->
+## Actor pages
+
+- [Companies Hiring Now](https://apify.com/b2bsearch/hiring-companies-finder)
+- [LinkedIn Jobs Database API](https://apify.com/b2bsearch/linkedin-job-search-api)
+- [LinkedIn Decision Maker Email Finder by Domain](https://apify.com/b2bsearch/domain-to-decision-makers)
+<!-- actor-links:end -->

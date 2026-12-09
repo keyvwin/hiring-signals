@@ -136,3 +136,11 @@ other domain.
 - Say which emails are work and which are personal addresses; outreach rules differ.
 - A posting shows a role is open, not that a budget exists for the user's product.
 - B2B only. Do not use these lists to contact candidates or to look up private people.
+
+<!-- actor-links:start -->
+## Actor pages
+
+- [Companies Hiring Now](https://apify.com/b2bsearch/hiring-companies-finder)
+- [LinkedIn Decision Maker Email Finder by Domain](https://apify.com/b2bsearch/domain-to-decision-makers)
+- [LinkedIn Jobs Database API](https://apify.com/b2bsearch/linkedin-job-search-api)
+<!-- actor-links:end -->

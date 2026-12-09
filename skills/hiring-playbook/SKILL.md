@@ -116,3 +116,14 @@ or personal (`emailType`).
 
 A posting is evidence that a role is open, not that a budget exists for the user's
 product. Say so when the user plans outreach on it.
+
+<!-- actor-links:start -->
+## Actor pages
+
+- [Companies Hiring Now](https://apify.com/b2bsearch/hiring-companies-finder)
+- [LinkedIn Jobs Database API](https://apify.com/b2bsearch/linkedin-job-search-api)
+- [LinkedIn Jobs Scraper](https://apify.com/b2bsearch/linkedin-jobs-scraper)
+- [LinkedIn Decision Maker Email Finder by Domain](https://apify.com/b2bsearch/domain-to-decision-makers)
+- [LinkedIn New Hires & Job Change Monitor](https://apify.com/b2bsearch/new-hires-finder)
+- [LinkedIn Company Employees Scraper](https://apify.com/b2bsearch/company-employees)
+<!-- actor-links:end -->

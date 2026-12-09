@@ -152,3 +152,11 @@ fewer than 25), `excludeAgencies` (off by default), `previewOnly`, `compact`,
 - Salary and required experience are stated on a minority of postings: say how many rows
   carried the field before drawing a conclusion from it.
 - B2B research only. Not for finding a job to apply to.
+
+<!-- actor-links:start -->
+## Actor pages
+
+- [LinkedIn Jobs Database API](https://apify.com/b2bsearch/linkedin-job-search-api)
+- [LinkedIn Jobs Scraper](https://apify.com/b2bsearch/linkedin-jobs-scraper)
+- [LinkedIn Decision Maker Email Finder by Domain](https://apify.com/b2bsearch/domain-to-decision-makers)
+<!-- actor-links:end -->
